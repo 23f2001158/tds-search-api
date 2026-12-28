@@ -3,6 +3,7 @@ import joblib
 import numpy as np
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 app = FastAPI(title="TDS Video Search API")
 
@@ -69,3 +70,11 @@ def search(
         "count": len(results),
         "results": results
     }
+
+
+@app.get("/skill")
+def get_skill():
+    return FileResponse(
+        "SKILL.md",
+        media_type="text/markdown"
+    )
